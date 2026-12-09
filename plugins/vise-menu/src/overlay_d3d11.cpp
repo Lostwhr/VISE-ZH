@@ -1076,6 +1076,35 @@ bool file_exists_ansi(const char* path) noexcept {
     return (attrs != INVALID_FILE_ATTRIBUTES) && ((attrs & FILE_ATTRIBUTE_DIRECTORY) == 0);
 }
 
+void merge_cjk_font(ImGuiIO& io, float size_px) {
+    // The ZH branch renders Simplified Chinese labels. Merge CJK glyphs into the
+    // already-loaded Latin font so ASCII keeps the original crisp system face.
+    static constexpr ImWchar kCjkGlyphRanges[] = {
+        0x3000, 0x303F, // CJK Symbols and Punctuation
+        0x3400, 0x4DBF, // CJK Extension A
+        0x4E00, 0x9FFF, // CJK Unified Ideographs
+        0xFF00, 0xFFEF, // Halfwidth and Fullwidth Forms
+        0,
+    };
+    static constexpr const char* kCjkFonts[] = {
+        "C:\\Windows\\Fonts\\msyh.ttc",   // Microsoft YaHei
+        "C:\\Windows\\Fonts\\simhei.ttf", // SimHei
+        "C:\\Windows\\Fonts\\simsun.ttc", // SimSun
+    };
+
+    ImFontConfig cjk_cfg{};
+    cjk_cfg.MergeMode = true;
+    cjk_cfg.PixelSnapH = true;
+    cjk_cfg.OversampleH = 1;
+    cjk_cfg.OversampleV = 1;
+    for (const char* path : kCjkFonts) {
+        if (file_exists_ansi(path) &&
+            io.Fonts->AddFontFromFileTTF(path, size_px, &cjk_cfg, kCjkGlyphRanges) != nullptr) {
+            return;
+        }
+    }
+}
+
 ImFont* load_first_font(ImGuiIO& io, const char* const* candidates, std::size_t count, float size_px) {
     static constexpr ImWchar kOverlayGlyphRanges[] = {
         0x0020, 0x00FF, // Basic Latin + Latin-1 Supplement
@@ -1091,6 +1120,7 @@ ImFont* load_first_font(ImGuiIO& io, const char* const* candidates, std::size_t 
     for (std::size_t i = 0; i < count; ++i) {
         if (file_exists_ansi(candidates[i])) {
             if (ImFont* f = io.Fonts->AddFontFromFileTTF(candidates[i], size_px, &cfg, kOverlayGlyphRanges)) {
+                merge_cjk_font(io, size_px);
                 return f;
             }
         }
@@ -1620,7 +1650,7 @@ void OverlayD3D11::thread_main() {
         io.LogFilename = nullptr;
         io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
 
-        // Load crisp Windows system fonts (never CJK fallback fonts).
+        // Load crisp Windows system Latin fonts; CJK glyphs are merged for zh-CN.
         static constexpr const char* kBodyFonts[] = {
             "C:\\Windows\\Fonts\\segoeui.ttf",
             "C:\\Windows\\Fonts\\arial.ttf",
@@ -1640,6 +1670,7 @@ void OverlayD3D11::thread_main() {
         title_font = load_first_font(io, kTitleFonts, 3, 30.0f);
         if (!body_font) {
             body_font = io.Fonts->AddFontDefault();
+            merge_cjk_font(io, 17.0f);
         }
         if (!bold_font) {
             bold_font = body_font;

@@ -1,41 +1,41 @@
-# VISE Menu (`vise-menu.asi`)
+# VISE-ZH 菜单（`vise-menu.asi`）
 
-First-party, clean-room MIT trainer plugin for **GTA VI (1.0.2.1)** built strictly against **VISE C ABI 1.1**.
+基于 **GTA VI（1.0.2.1）** 的 MIT 许可内置训练菜单插件，严格使用 **VISE C ABI 1.1** 构建。本文件为简体中文版本，英文原文见 [README.en.md](README.en.md)。
 
-## Highlights
+## 特性
 
-- **100% Verified 1.0.2.1 Natives** — Every feature calls verified native hashes from `src/natives.hpp` through `vise_host_api_v1::invoke_native` on the game script thread. Zero raw memory offsets and zero game-pointer dereferences.
-- **Classic GTAVMenuBase-Style Overlay** — Pure `ImDrawList` transparent, click-through D3D11 overlay (`OverlayD3D11`) that never steals input focus from the game, with 5 built-in themes (`Classic Blue`, `Vice Dusk`, `Crimson`, `Emerald`, `Midnight`), smooth selection animation, toast notifications, and an optional digital speedometer HUD.
-- **Safe Lifecycle & Crash-Guard Persistence** — Automatically suppresses the overlay in offline hosts (`has_natives() == false`), restores player/entity/world states cleanly on unload, and protects `%LOCALAPPDATA%\VISE\vise-menu.json` with a 60-second `config.applying` crash-guard marker.
+- **100% 已验证 1.0.2.1 原生调用**：所有功能都通过 `vise_host_api_v1::invoke_native` 在游戏脚本线程调用 `src/natives.hpp` 中已验证的原生哈希，不使用原始内存偏移或游戏指针解引用。
+- **经典 GTAVMenuBase 风格悬浮层**：纯 `ImDrawList` 透明、鼠标穿透的 D3D11 悬浮层，不抢占游戏输入焦点；提供 5 种主题（经典蓝、Vice 暮色、深红、祖母绿、午夜）、平滑选中动画、通知提示与可选数字速度表 HUD。
+- **安全生命周期与崩溃保护**：离线宿主中自动隐藏悬浮层（`has_natives() == false`），卸载时干净恢复玩家/实体/世界状态，并通过 `%LOCALAPPDATA%\VISE\vise-menu.json` 的 60 秒 `config.applying` 标记防止配置写入时崩溃损坏。
 
-## Controls
+## 操作
 
-| Key | Action |
+| 按键 | 动作 |
 | :--- | :--- |
-| `F4` / `Insert` | Open / Hide menu (configurable in Settings) |
-| `Arrow Keys` / `Numpad 8 2 4 6` | Navigate rows & adjust sliders/choices |
-| `Enter` / `Numpad 5` | Activate / Toggle / Enter submenu |
-| `Backspace` / `Numpad 0` | Back / Close menu |
-| `F6` | Quick Teleport to active map waypoint |
-| `W A S D` / `Space` / `Ctrl` / `Shift` / `Alt` | Noclip or Freecam flight (works even while menu is open) |
-| `I J K L` / `Q E` / `R` | Freecam pitch/yaw look, roll tilt, and level horizon |
-| `E` (in vehicle) | Horn Boost when enabled |
+| `F4` / `Insert` | 打开 / 隐藏菜单（可在设置中修改） |
+| 方向键 / 小键盘 `8 2 4 6` | 导航行、调整滑块与选项 |
+| `Enter` / 小键盘 `5` | 激活 / 切换 / 进入子菜单 |
+| `Backspace` / 小键盘 `0` | 返回 / 关闭菜单 |
+| `F6` | 快速传送到地图路标 |
+| `W A S D` / `Space` / `Ctrl` / `Shift` / `Alt` | 穿墙或自由视角飞行（菜单打开时也可用） |
+| `I J K L` / `Q E` / `R` | 自由视角俯仰/偏航、滚转倾斜、水平校正 |
+| `E`（车内） | 启用时喇叭加速 |
 
-## Menu Tree
+## 菜单树
 
-- **Self Menu**: Protagonist Switcher (Jason <-> Lucia), **Scenarios & Emotes** submenu (`self_scenarios`: 742 live-registry-verified 1.0.2.1 NPC scenarios across 10 searchable categories via `TASK::TASK_START_SCENARIO_IN_PLACE_HASH`), **Bodyguards & Companions** submenu (`self_bodyguards`), God Mode, Infinite Health, Bulletproof / Fireproof / Explosionproof / Meleeproof, No Ragdoll, Invisible (visibility + alpha with clean restore), Low / Zero Gravity (with Spacebar float), Super Jump, Fast Run (`1.0x`–`3.0x`), Infinite Stamina, Noclip + Speed (`5`–`150 m/s`), Heal & Full Armor (all 6 armor zones), Clean Ped, Add Cash (`+$1K` / `+$10K` / `+$100K` / `+$1M`), Unstick / Rescue Self.
-- **Wanted Level**: Never Wanted, Police Ignore Player, Everyone Ignore Player, Crimes Add No Stars, Set Wanted Level (`0`–`6`), Max Wanted Level (`0`–`6`), Clear Wanted Level Now.
-- **Vehicle Menu**: Categorized Spawner (110 binary-verified 1.0.2.1 models across 14 categories: Super, Sports, Sports Classics, Muscle, SUVs, Off-Road, Coupes & Sedans, Motorcycles, Boats, Helicopters, Planes, Emergency, Military, Utility & Vans) + Spawn Options, Vehicle God Mode, Bulletproof Tyres, Auto-Clean, Auto-Flip Upright, Vehicle No Gravity, Repair & Wash, Speed Boost, Horn Boost, Fill Nitrous Now / Infinite Nitrous (`VEHICLE::_SET_NITROUS_LEVEL`), Top Speed Multiplier, Flip Upright, Engine On/Off, Lock Doors, Speedometer HUD (`Off` / `KM/H` / `MPH`), Delete Current Vehicle.
-- **Weapon Menu**: Categorized Give Weapons (68 binary-verified `weaponspec_*` weapons across 9 classes: Pistols, Revolvers, SMGs, Shotguns, Assault & Tactical Rifles, Snipers, Heavy & Launchers, Thrown & Melee, Tools & Sports + Give All / Give Category), Infinite Ammo, No Reload, Explosive Ammo, Teleport Gun, Explosion Gun, Airstrike Gun, Explosion Type selector (`0`–`67` verified `eExplosionTag`), Refill Current Ammo, Remove All Weapons.
-- **Teleport Menu**: Safe Multi-Frame Waypoint Teleport, Nearest Road, **Quick Teleport Presets** (`tp_presets`: 27 Leonida landmarks, sky overlooks, and `+1km` cardinal hops), **World POIs & Shops** (`tp_pois`: 2,757 verified Leonida shops, safehouses, gun stores, Pay 'n' Sprays, gyms, tattoo parlors, banks, venues, bars, districts, and landmarks across 16 searchable categories with official `en-US` labels — coordinates & hashes credited to [shyncf-source/gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes)), Undo Last Teleport, Teleport Forward (`5`–`100m`), Teleport Up (`10`–`500m`), Teleport to Space (`4000m`), Saved Locations & Bookmarks.
-- **Camera & Freecam**: 6-DoF Cinematic Freecam (`CAMERA::CREATE_CAMERA_WITH_PARAMS`, 4-cell `SET_CAM_COORD`, 5-cell `SET_CAM_ROT`, `RENDER_SCRIPT_CAMS` with streaming focus & clean restore), Freecam Speed (`5`–`150 m/s`), Live Freecam FOV (`20`–`120 deg`), Look Sensitivity (`30`–`180 deg/s`), Motion Blur (`0.0`–`1.0`), Freeze Player in Freecam, Sync FOV from Gameplay Cam, Level Horizon, Teleport Player to Camera, Gameplay Shake Amplitude (`0.0x`–`2.0x`), Reset Gameplay Camera.
-- **World & Time**: Live/Preset Weather via 4-arg `MISC::SET_CURR_WEATHER_STATE`, Restore Original Weather, Force Lightning Flash, **Surface Wetness Override** (`0.0`–`1.0` + Clear via `0xA0A82DD5D52BBF6E` / `0xA117AF47CF2C2E11`, replacing orphaned `MISC::SET_RAIN`), Wind Speed floor, **Ocean & Water** submenu (`Ocean Wave Intensity (Beaufort)` `-1` Auto / `0` Glassy Calm – `12` Hurricane via `WATER::_OVERRIDE_OCEAN_BEAUFORT_SCALE`, `Global Water Height Offset (Flood)` `-10.0m`..`+100.0m` + `Reset Water Level (0m)` via `WATER::_SET_GLOBAL_WATER_HEIGHT_OFFSET`, `Calmed Wave Height Scaler` `0.1x`–`5.0x` via `WATER::SET_CALMED_WAVE_HEIGHT_SCALER`, Reset All Water Overrides), **Visual FX & Timecycles** submenu (Night Vision, Thermal Vision, Blackout, Timecycle Strength `0.0`–`2.0`, Clear / Fade Out Timecycle, 7 binary-verified Timecycle Presets, Freeze/Stop AnimPostFX, Reset All Visual FX), **Population & Traffic** submenu (Traffic / Parked Vehicle / Pedestrian / Scenario Ped density multipliers `0.0x`–`2.0x`, Disable Road Population, Random Boats / Trains / Cops toggles, Clear Vehicles & Peds `50m` / `150m` / `300m`, Clear Ambient Traffic / Peds, Instantly Repopulate World, Ghost Town Preset, Reset Population Defaults), 6 Time Presets + `+1h` / `-1h` via 4-arg `CLOCK::SET_CLOCK_TIME`, Freeze Time, Clock Speed, Time Scale / Slow-Mo (`0.05x`–`1.00x`), Blackout, Clear Area (`50m` / `150m`), Gravity Well Pulse.
-- **Misc & Radio**: Next Radio Track, Hide HUD, Hide Minimap, Clear Timecycle Modifier, Pause Game.
-- **Settings**: Theme, Menu Width, Position X/Y, Toggle Key, Save / Load / Reset Defaults (`%LOCALAPPDATA%\VISE\vise-menu.json`).
+- **自身菜单**：主角切换（Jason ↔ Lucia）、情景与表情（742 个已验证 NPC 情景，10 类可搜索）、保镖与同伴、无敌、无限生命、防弹/防火/防爆/防近战、无布娃娃、隐身、低/零重力、超级跳跃、快速奔跑、无限体力、穿墙与速度、治疗与满护甲、清洁角色、现金增减、脱困与自救。
+- **通缉等级**：永不通缉、警察忽略玩家、所有人忽略玩家、犯罪不涨星、设置通缉等级（0-6）、最大通缉等级（0-6）、立即清除通缉。
+- **车辆菜单**：分类生成器（110 个已验证模型，14 类）、生成选项、车辆无敌、防弹轮胎、自动清洁/翻正、车辆无重力、维修清洗、速度加速、喇叭加速、氮气与燃油、最高速度倍率、车门/灯光、速度表 HUD、删除当前车辆。
+- **武器菜单**：分类获取武器、无限弹药、无需装填、爆炸/燃烧弹药、一击必杀、伤害倍率、传送枪、删除枪、车辆炮、爆炸枪、空袭枪、爆炸类型、补满弹药、移除所有武器、武器装备预设。
+- **传送菜单**：安全路标传送、最近道路、快速传送预设、世界兴趣点与商店、撤销传送、向前/向上传送、传送到太空、保存地点与书签。
+- **相机与自由视角**：6 自由度电影级自由视角、拍照模式、速度/FOV/灵敏度/动态模糊、冻结玩家、同步 FOV、水平校正、传送玩家到相机、重置游戏相机。
+- **世界与时间**：实时/预设天气、恢复天气、强制闪电、地表湿度覆盖、风速、海洋与洪水、视觉特效与时间段、交通与人口、时间预设、时钟控制、时间缩放、清理区域、重力井。
+- **杂项与电台**：下一首电台歌曲、隐藏 HUD、隐藏小地图、清除时间段修改器、暂停游戏。
+- **设置**：主题、界面缩放、菜单不透明度、宽度、位置、开关键、手柄组合键、快捷热键、保存/加载/重置。
 
-## Building & Testing
+## 构建与测试
 
-Built as part of the root VISE CMake project on Windows x64 when `-DVISE_BUILD_PLUGINS=ON` (with offline smoke test `vise.offline.menu_plugin_smoke` enabled when `-DVISE_BUILD_HOSTS=ON`).
+在 Windows x64 上，通过根 CMake 工程启用 `-DVISE_BUILD_PLUGINS=ON` 构建：
 
 ```powershell
 cmake -S . -B build -DVISE_BUILD_PLUGINS=ON -DVISE_BUILD_HOSTS=ON

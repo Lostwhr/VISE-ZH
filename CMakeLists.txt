@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(VISE VERSION 0.1.0 LANGUAGES C CXX)
+project(VISE-ZH VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -67,7 +67,7 @@ if(VISE_BUILD_LUAU_PLUGIN)
         add_subdirectory(hosts/offline-demo)
     endif()
     set(CPACK_GENERATOR ZIP)
-    set(CPACK_PACKAGE_NAME "VISE-Offline-Luau")
+    set(CPACK_PACKAGE_NAME "VISE-ZH-Offline-Luau")
     set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
     if(WIN32 AND CMAKE_GENERATOR_PLATFORM STREQUAL "x64")
         set(CPACK_SYSTEM_NAME "windows-x64")
