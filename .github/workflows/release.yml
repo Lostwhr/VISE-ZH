@@ -222,13 +222,13 @@ jobs:
           test -f "$linux_bundle"
           test -f "$dev_sdk"
           assets=(
-            "${win_bundle}#VISE ${TAG} for Windows"
-            "${linux_bundle}#VISE ${TAG} for Linux / SteamOS"
-            "${dev_sdk}#VISE ${TAG} Developer SDK"
+            "${win_bundle}#VISE-ZH ${TAG} for Windows"
+            "${linux_bundle}#VISE-ZH ${TAG} for Linux / SteamOS"
+            "${dev_sdk}#VISE-ZH ${TAG} Developer SDK"
             "dist/SHA256SUMS.txt"
           )
           prerelease_args=()
-          if [[ "$TAG" == *-* ]]; then
+          if [[ "$TAG" =~ -(rc|alpha|beta|preview)[0-9.]*$ ]]; then
             prerelease_args+=(--prerelease)
           fi
 
@@ -240,7 +240,7 @@ jobs:
               notes_args=(--notes-file "docs/releases/${TAG}.md")
             fi
             gh release create "$TAG" "${assets[@]}" \
-              --title "VISE ${TAG}" \
+              --title "VISE-ZH ${TAG}" \
               "${notes_args[@]}" \
               "${prerelease_args[@]}"
           fi
