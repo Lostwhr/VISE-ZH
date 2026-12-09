@@ -222,7 +222,7 @@ ctest --test-dir build/telemetry-hud -C Release --output-on-failure
 ### Obtaining the SDK & CMake Setup
 
 Choose either option:
-1. **From a Windows x64 package ZIP**: Extract `VISE-Offline-Luau-0.1.0-windows-x64.zip` (contains `include/`, relocatable `lib/cmake/VISE/`, `examples/sdk-consumer/`, and `bin/vise-sdk-host.exe`).
+1. **From a Windows x64 package ZIP**: Extract `VISE-ZH-Offline-Luau-0.1.0-windows-x64.zip` (contains `include/`, relocatable `lib/cmake/VISE/`, `examples/sdk-consumer/`, and `bin/vise-sdk-host.exe`).
 2. **Header-only install from source**:
    ```powershell
    cmake -S . -B build/sdk

@@ -9,7 +9,7 @@ For the full ABI specification and `1.0.2.1` native tables, see [docs/abi.md](ab
 ## Prerequisites
 
 - **Windows x64:** Visual Studio 2022 (MSVC C11 / C++20) and CMake `>= 3.24`.
-- **SDK package:** Download and extract `VISE-Offline-Luau-*-windows-x64.zip` (e.g. to `C:\SDK\VISE-Offline-Luau-0.1.0-windows-x64`). It ships:
+- **SDK package:** Download and extract `VISE-ZH-Offline-Luau-*-windows-x64.zip` (e.g. to `C:\SDK\VISE-ZH-Offline-Luau-0.1.0-windows-x64`). It ships:
   - `include/` — `vise.h` (C11 ABI 1.1), `vise.hpp` (thin C++20 wrapper), `vise_natives.hpp` (1.0.2.1 hash constants), `vise_game.hpp` (header-only C++20 game helpers).
   - `lib/cmake/VISE/` — CMake config exporting `vise::sdk` (C11) and `vise::sdk_cpp` (C++20).
   - `bin/vise-sdk-host.exe` — offline plugin host for testing `.asi` modules without launching GTA VI.
@@ -155,7 +155,7 @@ endforeach()
 Configure, build, and smoke-test against the extracted offline kit **without launching GTA VI**:
 
 ```powershell
-$kit = 'C:\SDK\VISE-Offline-Luau-0.1.0-windows-x64'
+$kit = 'C:\SDK\VISE-ZH-Offline-Luau-0.1.0-windows-x64'
 
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
     "-DCMAKE_PREFIX_PATH=$kit" `
