@@ -4,7 +4,7 @@
 
 **VI Script Extender — 简体中文分支**
 
-![Windows + Linux CI](https://img.shields.io/github/actions/workflow/status/letilav0/VISE/offline-smoke.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)
+![Windows + Linux CI](https://img.shields.io/github/actions/workflow/status/Lostwhr/VISE-ZH/offline-smoke.yml?branch=zh-CN&style=flat-square&label=CI&logo=githubactions&logoColor=white)
 ![License](https://img.shields.io/github/license/letilav0/VISE?style=flat-square&color=10b981)
 
 [安装](#安装30-秒) · [按键](#按键) · [安装 Mod](#安装-mod) · [菜单预览](#vise-菜单功能) [查看英文原版](README.en.md)

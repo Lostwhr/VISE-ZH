@@ -2,9 +2,9 @@ name: Linux sanitizers and Clang -Werror
 
 on:
   push:
-    branches: [main]
+    branches: [main, zh-CN]
   pull_request:
-    branches: [main]
+    branches: [main, zh-CN]
   workflow_dispatch:
 
 permissions:
