@@ -1059,7 +1059,7 @@ inline void replace_all(std::string& text, std::string_view needle, std::string_
         {" ON", " 开启"},
     };
 
-    static const std::array<std::pair<std::string_view, std::string_view>, 52> kUiRules = {
+    static const std::array<std::pair<std::string_view, std::string_view>, 52> kUiRules = {{
         {"RECOVERY & CURRENCY (WALLET / BANK / STASH)", "恢复与货币（钱包 / 银行 / 仓库）"},
         {"POLICE, SWAT & FIRST RESPONDERS", "警察、特警与急救人员"},
         {"NAMED WARDROBE (6,311 ITEMS)", "命名衣橱（6,311 件）"},
@@ -1112,9 +1112,9 @@ inline void replace_all(std::string& text, std::string_view needle, std::string_
         {" LAST ", " 最近 "},
         {" PEDS)", " 角色）"},
         {" MENU", " 菜单"},
-    };
+    }};
 
-    static const std::array<std::pair<std::string_view, std::string_view>, 158> kToastRules = {
+    static const std::array<std::pair<std::string_view, std::string_view>, 158> kToastRules = {{
         {" is not spawned nearby (Path A requires live ped)", " 未在附近生成（路径 A 需要实时角色）"},
         {"Unlocked item (select again to equip): ", "物品已解锁（再次选择以装备）："},
         {" is not ready for switch right now", " 当前未就绪，无法切换"},
@@ -1273,7 +1273,7 @@ inline void replace_all(std::string& text, std::string_view needle, std::string_
         {" ON", " 开启"},
         {"OFF", "关闭"},
         {"ON", "开启"},
-    };
+    }};
 
 template <std::size_t N>
 [[nodiscard]] inline std::string apply_rules(
